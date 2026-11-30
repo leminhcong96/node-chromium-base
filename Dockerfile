@@ -4,7 +4,7 @@
 # puppeteer (`lib/pdf/render-html-to-pdf.ts`), cần Chromium hệ thống. Trước đây
 # mỗi app tự `apk add chromium …` trong stage `runner` → mỗi lần build sinh một
 # lớp 916 MB digest mới, Docker không gộp được giữa các app → VPS 5fedu giữ
-# ~10 bản Chromium (~8 GB). Giờ các app `FROM ghcr.io/admin5fedu/node-chromium:22`
+# ~10 bản Chromium (~8 GB). Giờ các app `FROM ghcr.io/leminhcong96/node-chromium:22`
 # nên lớp này chỉ nằm trên đĩa một lần.
 #
 # KHÔNG đưa gì riêng của app vào đây (user, thư mục, env app).
@@ -29,6 +29,6 @@ RUN apk add --no-cache \
 ENV PUPPETEER_SKIP_DOWNLOAD=1
 ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
 
-LABEL org.opencontainers.image.source="https://github.com/admin5fedu/node-chromium-base" \
+LABEL org.opencontainers.image.source="https://github.com/leminhcong96/node-chromium-base" \
   org.opencontainers.image.description="Node 22 Alpine + Chromium + font tiếng Việt — nền chung cho các app 5F" \
   org.opencontainers.image.licenses="MIT"

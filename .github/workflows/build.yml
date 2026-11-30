@@ -13,7 +13,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/admin5fedu/node-chromium
+  IMAGE: ghcr.io/leminhcong96/node-chromium
 
 jobs:
   build:

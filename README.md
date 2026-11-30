@@ -1,10 +1,10 @@
 # node-chromium-base
 
-Image nền `ghcr.io/admin5fedu/node-chromium` = `node:22-alpine` + Chromium + font (Noto, Liberation, FreeFont).
+Image nền `ghcr.io/leminhcong96/node-chromium` = `node:22-alpine` + Chromium + font (Noto, Liberation, FreeFont).
 Dùng cho stage `runner` của các app Next.js cần xuất PDF bằng puppeteer (khuôn `template-thanh-thanh-cong` và các app sinh từ nó).
 
 ```dockerfile
-FROM ghcr.io/admin5fedu/node-chromium:22 AS runner
+FROM ghcr.io/leminhcong96/node-chromium:22 AS runner
 ```
 
 Đã có sẵn `PUPPETEER_SKIP_DOWNLOAD=1`, `PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser`.
@@ -25,9 +25,9 @@ Repo public nên Actions không tính vào hạn mức phút; package GHCR publi
 
 ## Trên VPS
 
-Dokploy build không `--pull` → VPS giữ bản `:22` đã kéo. Cron root ngày 2 hằng tháng `docker pull ghcr.io/admin5fedu/node-chromium:22`; app nhận bản mới ở lần deploy kế tiếp.
+Dokploy build không `--pull` → VPS giữ bản `:22` đã kéo. Cron root ngày 2 hằng tháng `docker pull ghcr.io/leminhcong96/node-chromium:22`; app nhận bản mới ở lần deploy kế tiếp.
 
-Quay về bản cũ: trên VPS `docker pull ghcr.io/admin5fedu/node-chromium:22-<ngày> && docker tag ghcr.io/admin5fedu/node-chromium:22-<ngày> ghcr.io/admin5fedu/node-chromium:22` rồi deploy lại app.
+Quay về bản cũ: trên VPS `docker pull ghcr.io/leminhcong96/node-chromium:22-<ngày> && docker tag ghcr.io/leminhcong96/node-chromium:22-<ngày> ghcr.io/leminhcong96/node-chromium:22` rồi deploy lại app.
 
 ## Luật
 
